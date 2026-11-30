@@ -1,0 +1,44 @@
+    {
+        "paradas": {
+            "p1": {
+                "nombre": "anahuac",
+                "coords": {
+                    "x": 25.740278,
+                    "y": -100.3025
+                },
+                "data": {
+                    "label": "ANÁHUAC"
+                }
+            },
+            "p2": {
+                "nombre": "universidad",
+                "coords": {
+                    "x": 25.724444,
+                    "y": -100.308333
+                },
+                "data": {
+                    "label": "UNIVERSIDAD"
+                }
+            },
+            "p3": {
+                "nombre": "niños-heroes",
+                "coords": {
+                    "x": 25.717222,
+                    "y": -100.311111
+                },
+                "data": {
+                    "label": "NIÑOS HÉROES"
+                }
+            },
+            "p4": {
+                "nombre": "regina",
+                "coords": {
+                    "x": 25.7079,
+                    "y": -100.3141
+                },
+                "data": {
+                    "label": "REGINA"
+                }
+            }
+        }
+    }
