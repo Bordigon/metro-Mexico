@@ -2,7 +2,8 @@ name: Deploy Vite to GitHub Pages
 
 on:
   push:
-    branches: ["estructura-paradas-metro", "develop", "master", "main"]
+    branches: ["estructura-paradas-metro", "master", "develop", "navbar", "mapa"] # Cambia a "master" si tu rama principal se llama así
+
 
 permissions:
   contents: read
