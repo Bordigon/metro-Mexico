@@ -1,9 +1,7 @@
 let pyodidePromise
 
 export const initPython = () => {
-    console.log("inicio del initPython")
     if (!pyodidePromise) {
-        console.log("dentro del if")
         pyodidePromise = (async () => {
             const pyodide = await window.loadPyodide();
 
@@ -15,11 +13,9 @@ export const initPython = () => {
 
             pyodide.FS.writeFile("datos.json", datos);
             pyodide.runPython(codigo);
-            console.log("pyodide es.... " + pyodide)
             return pyodide;
         })();
     }
-    console.log("final del initPython" + pyodidePromise)
     return pyodidePromise;
 }
 
