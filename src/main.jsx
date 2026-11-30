@@ -1,9 +1,11 @@
 import ReactDOM from 'react-dom/client'
-import { ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges, ControlButton, Panel } from '@xyflow/react';
+import { ReactFlow, Background, Controls, Panel, ViewportPortal } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import Navbar from './components/Navbar.jsx';
 import { paradasMetro } from './components/EstructuraParadasMetro.jsx';
 import { conexionesMetro } from './components/ConexionesParadasMetro.jsx';
+import { MAP_X, MAP_Y, MAP_W, MAP_H } from './components/Mapa.jsx'
+import Mapa from './components/Mapa.jsx';
 
 const Main = () => {
     const nodes = paradasMetro();
