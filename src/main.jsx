@@ -1,12 +1,9 @@
-import React, { useState, useCallback, useEffect } from 'react'
 import ReactDOM from 'react-dom/client'
-import './index.css'
-import { ReactFlow, Background, Controls, Panel, ViewportPortal } from '@xyflow/react';
+import { ReactFlow, Background, Controls, applyEdgeChanges, applyNodeChanges, ControlButton, Panel } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import Navbar from './components/Navbar.jsx';
-import { paradasMetro } from './components/MetroMonterrey/EstructuraParadasMetro.jsx';
-import { conexionesMetro } from './components/MetroMonterrey/ConexionesParadasMetro.jsx';
-import Mapa, { MAP_X, MAP_Y, MAP_W, MAP_H } from './components/Mapa.jsx';
+import { paradasMetro } from './components/EstructuraParadasMetro.jsx';
+import { conexionesMetro } from './components/ConexionesParadasMetro.jsx';
 
 const Main = () => {
     const nodes = paradasMetro();

@@ -1,6 +1,6 @@
-import { Linea1 } from "../../LineasM/Linea1";
-import { Linea2 } from "../../LineasM/Linea2";
-import { Linea3 } from "../../LineasM/Linea3";
+import { Linea1 } from "../LineasM/Linea1";
+import { Linea2 } from "../LineasM/Linea2";
+import { Linea3 } from "../LineasM/Linea3";
 const origen = { x: 25.759710090075117, y: -100.36921058426005 }
 
 const positionXY = (i, result) => {
@@ -50,3 +50,14 @@ export const paradasMetro = () => {
     return [...paradas[0], ...paradas[1], ...paradas[2]];
 }
 
+export const paradasMetroSinRepetir = () => {
+    let result = [];
+    let nombresVistos = [];
+    for (let i = 0; i < paradasMetro().length; i++) {
+        if (!nombresVistos.includes(paradasMetro()[i].nombre)) {
+            nombresVistos.push(paradasMetro()[i].nombre);
+            result.push(paradasMetro()[i]);
+        }
+    }
+    return result;
+}

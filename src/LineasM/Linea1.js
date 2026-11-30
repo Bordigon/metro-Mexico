@@ -15,7 +15,7 @@ export const Linea1 = [
         data: { label: 'SAN BERNABÉ' },
     },
     {
-        nombre: 'unnombread-modelo',
+        nombre: 'unidad-modelo',
         coords: { x: 25.741944, y: -100.355000 },
         data: { label: 'UNIDAD MODELO' },
     },

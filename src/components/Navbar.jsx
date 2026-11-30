@@ -1,22 +1,7 @@
 import { useState } from "react";
-import { Linea1 } from "../LineasM/Linea1";
-import { Linea2 } from "../LineasM/Linea2";
-import { Linea3 } from "../LineasM/Linea3";
-
-
-// juntamos las 3 lineas en una sola lista y quitamos las estaciones que salen repetidas por transbordo
-const todas = [...Linea1, ...Linea2, ...Linea3];
-const paradas = [];
-const nombresVistos = [];
-
-for (let i = 0; i < todas.length; i++) {
-  if (!nombresVistos.includes(todas[i].nombre)) {
-    nombresVistos.push(todas[i].nombre);
-    paradas.push(todas[i]);
-  }
-}
-
-
+import { paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
+import { calcularRuta } from "../server.js"
+const paradas = paradasMetroSinRepetir();
 
 const Navbar = ({ alCalcularRuta }) => {
 
@@ -49,34 +34,21 @@ const Navbar = ({ alCalcularRuta }) => {
       return;
     }
 
-    setAviso(""); 
+    setAviso("");
 
     // mandamos los datos al servidor de python para que calcule la ruta (lo que es el backend)
-    try {
-      const url = import.meta.env.VITE_BACKEND_URL || "http://127.0.0.1:3001";
-      const respuesta = await fetch(url + "/api/ruta", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          origen: salida,
-          destino: llegada,
-          filtros: {
-            movilidad_reducida: movilidad,
-            hora_punta: horaPunta,
-            lluvia: lluvia,
-            evitar_transbordos: sinTransbordo
-          }
-        })
-      });
+    let filtros = [movilidad, horaPunta, lluvia, sinTransbordo]
 
-      const datos = await respuesta.json();
+    try {
+      const datos = await calcularRuta(salida, llegada, filtros)
       setResultado(datos); // guardamos la respuesta 
 
       // iluminamos las estaciones de esa ruta
       if (alCalcularRuta) alCalcularRuta(datos.ruta);
 
     } catch (error) {
-      setAviso("No se ha podido conectar con el servidor."); //en caso de que haya problemas con conectarse al backend
+      setAviso("No se ha podido conectar con el servidor.");
+      console.log(error)//en caso de que haya problemas con conectarse al backend
     }
   };
 
@@ -95,7 +67,7 @@ const Navbar = ({ alCalcularRuta }) => {
     setResultado(null);
     setAviso("");
     if (alCalcularRuta) alCalcularRuta([]);
-   };
+  };
 
 
 
@@ -147,7 +119,7 @@ const Navbar = ({ alCalcularRuta }) => {
             >
               <option value="">Elige estación de salida...</option>
               {paradas.map((p) => (
-                <option key={p.nombre} value={p.nombre}>{p.data.label}</option>
+                <option key={p.nombre} value={p.nombre}>{p.nombre}</option>
               ))}
             </select>
           </div>
@@ -163,7 +135,7 @@ const Navbar = ({ alCalcularRuta }) => {
             >
               <option value="">Elige estación de llegada...</option>
               {paradas.map((p) => (
-                <option key={p.nombre}value={p.nombre}>{p.data.label}</option>
+                <option key={p.nombre} value={p.nombre}>{p.nombre}</option>
               ))}
             </select>
           </div>
@@ -176,7 +148,7 @@ const Navbar = ({ alCalcularRuta }) => {
 
             <label className="d-block">
               <input type="checkbox" checked={movilidad} onChange={(e) => setMovilidad(e.target.checked)} /> Movilidad reducida
-             </label>
+            </label>
 
             <label className="d-block">
               <input type="checkbox" checked={horaPunta} onChange={(e) => setHoraPunta(e.target.checked)} /> Hora punta
@@ -194,34 +166,34 @@ const Navbar = ({ alCalcularRuta }) => {
 
 
           {/* cartel rojo si falta elegir algo o falla la conexion */}
-          
+
           {aviso !== "" && (
-               <div className="alert alert-danger py-1 px-2 mb-2">{aviso}</div>
-           )}
+            <div className="alert alert-danger py-1 px-2 mb-2">{aviso}</div>
+          )}
 
 
           {/* botones de buscar y limpiar */}
           <div className="d-flex gap-2">
-          <button type="button" className="btn-solid theme-primary flex-grow-1" onClick={buscarRuta}>
+            <button type="button" className="btn-solid theme-primary flex-grow-1" onClick={buscarRuta}>
               Buscar ruta
             </button>
 
-          <button type="button" className="btn btn-outline-secondary" onClick={limpiar}>
-            Limpiar
-          </button>
+            <button type="button" className="btn btn-outline-secondary" onClick={limpiar}>
+              Limpiar
+            </button>
           </div>
 
 
           {/* resumen del viaje, te dice el tiempo estimado, el número de las paradas y el número de trasbordos */}
           {resultado !== null && (
             <div className="mt-3 pt-3 border-top">
-              
+
               <p className="mb-1"><strong>Tiempo estimado:</strong> {resultado.tiempo_estimado} min</p>
               <p className="mb-1"><strong>Número de paradas:</strong> {resultado.ruta.length}</p>
               <p className="mb-2"><strong>Transbordos:</strong> {resultado.transbordos ? resultado.transbordos.length : 0}</p>
 
               <strong>Paradas que hay que coger:</strong>
-               <ol className="ps-3 mt-1" style={{ maxHeight: "170px", overflowY: "auto" }}>
+              <ol className="ps-3 mt-1" style={{ maxHeight: "170px", overflowY: "auto" }}>
                 {resultado.ruta.map((parada, i) => {
 
                   // quitamos los guiones del nombre y lo ponemos en mayusculas
@@ -231,14 +203,14 @@ const Navbar = ({ alCalcularRuta }) => {
                   }
 
                   return <li key={i}>{nombreBonito}</li>;
-                 })}
-                </ol>
-              </div>
-            )}
+                })}
+              </ol>
+            </div>
+          )}
 
-         </div>
-        </dialog>
-  </div>
+        </div>
+      </dialog>
+    </div>
   );
 };
 
