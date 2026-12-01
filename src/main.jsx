@@ -18,6 +18,7 @@ const Main = () => {
                 <ReactFlow
                     nodes={nodes}
                     edges={edges}
+                    onNodeMouseMove={(e) => (console.log(e.target.position))}
                     defaultViewport={{ x: 0, y: 0, zoom: 0.46 }}
                     minZoom={0.425}
                     translateExtent={[
