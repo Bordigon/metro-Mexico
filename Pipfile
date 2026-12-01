@@ -1,0 +1,36 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+alembic = {version = "==1.5.4", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3, 3.4, 3.5\""}
+certifi = {version = "==2020.12.5", index = "pypi"}
+click = {version = "==7.1.2", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3, 3.4\""}
+cloudinary = {version = "==1.24.0", index = "pypi"}
+flask = {version = "==1.1.2", index = "pypi"}
+flask-admin = {version = "==1.5.7", index = "pypi"}
+flask-cors = {version = "==3.0.10", index = "pypi"}
+flask-migrate = {version = "==2.6.0", index = "pypi"}
+flask-sqlalchemy = {version = "==2.4.4", index = "pypi"}
+flask-swagger = {version = "==0.2.14", index = "pypi"}
+gunicorn = {version = "==20.0.4", index = "pypi"}
+itsdangerous = {version = "==1.1.0", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3\""}
+jinja2 = {version = "==2.11.3", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3, 3.4\""}
+mako = {version = "==1.1.4", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3\""}
+markupsafe = {version = "==1.1.1", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3\""}
+psycopg2-binary = {version = "==2.8.6", index = "pypi"}
+python-dateutil = {version = "==2.8.1", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3\""}
+python-dotenv = {version = "==0.15.0", index = "pypi"}
+python-editor = {version = "==1.0.4", index = "pypi"}
+pyyaml = {version = "==5.4.1", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3, 3.4, 3.5\""}
+six = {version = "==1.15.0", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3\""}
+sqlalchemy = {version = "==1.3.23", index = "pypi"}
+urllib3 = {version = "==1.26.3", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3, 3.4\" and python_version < \"4\""}
+werkzeug = {version = "==1.0.1", index = "pypi", markers = "python_version >= \"2.7\" and python_version not in \"3.0, 3.1, 3.2, 3.3, 3.4\""}
+wtforms = {version = "==2.3.3", index = "pypi"}
+
+[dev-packages]
+
+[requires]
+python_version = "3.13"

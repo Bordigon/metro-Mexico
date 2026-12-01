@@ -74,16 +74,42 @@ const Navbar = ({ alCalcularRuta }) => {
   // lo que se dibuja en pantalla
   return (
     <div>
-      {/* boton que abre el panel lateral */}
-      <button
-        className="btn-solid theme-primary"
+      {/* boton que abre el panel lateral (que sea grande, en negrita y con sombra) */}
+       <button
+        className="btn-solid"
         type="button"
         data-bs-toggle="drawer"
         data-bs-target="#drawerScrolling"
         aria-controls="drawerScrolling"
-      >
+        style={{
+        backgroundColor: "#00418B",
+        borderColor: "#00418B",
+        color: "white",
+        fontSize: "1.15rem",
+        fontWeight: "700",
+        padding: "12px 24px",
+        borderRadius: "10px",
+        boxShadow: "0 4px 10px rgba(0, 0, 0, 0.2)",
+        }}
+         >
         Calcular ruta
       </button>
+       
+        {/*logo de metrorrey*/}
+      
+      <img
+        src="/Metrorrey.png"
+        alt="Logo Metrorrey"
+
+        style={{
+          position: "fixed",
+          bottom: "15px",
+          right: "20px",
+          height: "55px",
+          zIndex: 1000,
+        }}
+      />
+
 
       {/* panel lateral que sale por la izquierda */}
       <dialog
@@ -94,9 +120,21 @@ const Navbar = ({ alCalcularRuta }) => {
         aria-labelledby="drawerScrollingLabel"
       >
 
-        {/* cabecera del panel con el titulo y la X para cerrar el panel */}
+       {/* cabecera del panel con el titulo y la X para cerrar el panel */}
         <div className="drawer-header">
-          <h5 className="drawer-title" id="drawerScrollingLabel">Opciones de viaje</h5>
+          <h5
+            className="drawer-title"
+            id="drawerScrollingLabel"
+            
+            style={{
+              color: "#00418B",
+              fontWeight: "800",
+              letterSpacing: "-0.3px",
+            }}
+          >
+            Opciones del viaje
+          
+          </h5>
           <button
             type="button"
             className="btn-close"
@@ -174,7 +212,11 @@ const Navbar = ({ alCalcularRuta }) => {
 
           {/* botones de buscar y limpiar */}
           <div className="d-flex gap-2">
-            <button type="button" className="btn-solid theme-primary flex-grow-1" onClick={buscarRuta}>
+            <button type="button" 
+            className="btn-solid flex-grow-1" 
+            onClick={buscarRuta}
+              style={{ backgroundColor: "#00418b", borderColor: "#00418b", color: "white"}}
+           >
               Buscar ruta
             </button>
 
