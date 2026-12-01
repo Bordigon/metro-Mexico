@@ -26,15 +26,11 @@ const Main = () => {
 
     return (
         <div style={{ height: '100vh', width: '100vw' }}>
-            <Panel position="top-right">      <button
-                className="btn-subtle theme-accent"
-                type="button"
-                data-bs-toggle="drawer"
-                data-bs-target="#drawerScrolling"
-                aria-controls="drawerScrolling"
-            >
+            <Panel
+                position="top-right"
+                className="btn-subtle theme-accent">
                 {hora}
-            </button></Panel>
+            </Panel>
             <Panel style={{ top: '45vh', left: '10px' }}><Navbar /></Panel>
             <div style={{ height: '100vh', width: '100vw' }}>
                 <ReactFlow
