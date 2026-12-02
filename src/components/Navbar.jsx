@@ -68,14 +68,10 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
   }, [origen, destino, abrir]);
 
 
-
-  // borramos todo y ponemos en false todos los filtros para así poder empezar una busqueda desde 0
   const limpiar = () => {
     setSalida("");
     setLlegada("");
-
     setCriterio("tiempo");
-
     setResultado(null);
     setAviso("");
     if (alCalcularRuta) alCalcularRuta([]);

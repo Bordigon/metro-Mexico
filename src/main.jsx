@@ -34,7 +34,7 @@ const Main = () => {
                     origen={origen}
                     destino={destino}
                     abrir={abrir}
-                    alLimpiar={() => { setOrigen(""); setDestino(""); }}   // NUEVO
+                    alLimpiar={() => { setOrigen(""); setDestino(""); }}
                 />
             </Panel>
             <div style={{ height: '100vh', width: '100vw' }}>
