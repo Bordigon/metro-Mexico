@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { buscadorParada, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
 import { calcularRuta } from "../server.js"
+import { DateTime } from "luxon";
 const paradas = paradasMetroSinRepetir();
 
 const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
@@ -18,11 +19,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
   const [salida, setSalida] = useState(preSeleccion(origen));
   const [llegada, setLlegada] = useState(preSeleccion(destino));
 
-  // las 4 casillas de condiciones, que empiezan desmarcadas(en false)
-  const [movilidad, setMovilidad] = useState(false);
-  const [horaPunta, setHoraPunta] = useState(false);
-  const [lluvia, setLluvia] = useState(false);
-  const [sinTransbordo, setSinTransbordo] = useState(false);
+  const [criterio, setCriterio] = useState("tiempo");
 
   // aqui guardamos el resultado del viaje y los avisos de error
   const [resultado, setResultado] = useState(null);
@@ -46,11 +43,12 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
     setAviso("");
 
     // mandamos los datos al servidor de python para que calcule la ruta (lo que es el backend)
-    let filtros = [movilidad, horaPunta, lluvia, sinTransbordo]
+    const hora = DateTime.now().setZone("America/Mexico_City").toFormat("HH:mm");
 
     try {
-      const datos = await calcularRuta(salida, llegada, filtros)
+      const datos = await calcularRuta(salida, llegada, criterio, hora)
       setResultado(datos); // guardamos la respuesta 
+      console.log(datos)
 
       // iluminamos las estaciones de esa ruta
       if (alCalcularRuta) alCalcularRuta(datos.ruta);
@@ -76,10 +74,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
     setSalida("");
     setLlegada("");
 
-    setMovilidad(false);
-    setHoraPunta(false);
-    setLluvia(false);
-    setSinTransbordo(false);
+    setCriterio("tiempo");
 
     setResultado(null);
     setAviso("");
@@ -160,26 +155,21 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
           </div>
 
 
-          {/* cajita con las 4 condiciones del trayecto */}
+          {/* cajita con los 3 criterios (solo se puede elegir uno) */}
           <div className="p-2 mb-3 bg-light border rounded">
 
-            <strong className="d-block mb-1">Condiciones del trayecto:</strong>
+            <strong className="d-block mb-1">Optimizar por:</strong>
 
             <label className="d-block">
-              <input type="checkbox" checked={movilidad} onChange={(e) => setMovilidad(e.target.checked)} /> Movilidad reducida
+              <input type="radio" name="criterio" checked={criterio === "tiempo"} onChange={() => setCriterio("tiempo")} /> Menor tiempo
             </label>
 
             <label className="d-block">
-              <input type="checkbox" checked={horaPunta} onChange={(e) => setHoraPunta(e.target.checked)} /> Hora punta
+              <input type="radio" name="criterio" checked={criterio === "distancia"} onChange={() => setCriterio("distancia")} /> Menor distancia
             </label>
 
             <label className="d-block">
-              <input type="checkbox" checked={lluvia} onChange={(e) => setLluvia(e.target.checked)} /> Lluvia
-            </label>
-
-
-            <label className="d-block">
-              <input type="checkbox" checked={sinTransbordo} onChange={(e) => setSinTransbordo(e.target.checked)} /> Evitar transbordos
+              <input type="radio" name="criterio" checked={criterio === "transbordos"} onChange={() => setCriterio("transbordos")} /> Menos transbordos
             </label>
           </div>
 

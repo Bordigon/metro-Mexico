@@ -1,3 +1,9 @@
+import conexionesPy from "./METRO/datos/conexiones.py?raw";
+import estacionesPy from "./METRO/datos/estaciones.py?raw";
+import transbordosPy from "./METRO/criterios/transbordos.py?raw";
+import distanciaPy from "./METRO/criterios/distancia.py?raw";
+import tiempoPy from "./METRO/criterios/tiempo.py?raw";
+
 let pyodidePromise
 
 export const initPython = () => {
@@ -7,11 +13,19 @@ export const initPython = () => {
 
             const base = import.meta.env.BASE_URL;
             const [codigo, datos] = await Promise.all([
-                fetch(`${base}calculo.py`).then((r) => r.text()),
+                fetch(`${base}aestrella.py`).then((r) => r.text()),
                 fetch(`${base}datos.json`).then((r) => r.text())
             ]);
 
             pyodide.FS.writeFile("datos.json", datos);
+            pyodide.FS.mkdirTree("/modulos/datos");
+            pyodide.FS.mkdirTree("/modulos/criterios");
+            pyodide.FS.writeFile("/modulos/datos/conexiones.py", conexionesPy);
+            pyodide.FS.writeFile("/modulos/datos/estaciones.py", estacionesPy);
+            pyodide.FS.writeFile("/modulos/criterios/transbordos.py", transbordosPy);
+            pyodide.FS.writeFile("/modulos/criterios/distancia.py", distanciaPy);
+            pyodide.FS.writeFile("/modulos/criterios/tiempo.py", tiempoPy);
+            pyodide.runPython('import sys; sys.path.append("/modulos")');
             pyodide.runPython(codigo);
             return pyodide;
         })();
@@ -19,9 +33,18 @@ export const initPython = () => {
     return pyodidePromise;
 }
 
-export const calcularRuta = async (origen, destino, filtros) => {
+export const calcularRuta = async (origen, destino, criterio, hora) => {
     const pyodide = await initPython();
-    const fn = pyodide.globals.get("calcularRuta");
-    const res = fn(origen, destino, filtros);
-    return res?.toJs ? res.toJs({ dict_converter: Object.fromEntries }) : res;
+    const fn = pyodide.globals.get("aestrella");
+    const res = fn(origen, destino, criterio, hora);
+    const out = res?.toJs ? res.toJs() : res;
+    if (!out) throw new Error("No hay ruta");   // aestrella devuelve None si no hay camino
+
+    const [ruta, valor] = out;
+    const aMin = (h) => { const [a, b] = h.split(":"); return Number(a) * 60 + Number(b); };
+
+    // con "tiempo" y "transbordos", valor es la hora de llegada "HH:MM"
+    const tiempo = criterio === "distancia" ? null : (aMin(valor) - aMin(hora) + 1440) % 1440;
+
+    return { ruta, tiempo_estimado: tiempo, transbordos: [] };
 }
