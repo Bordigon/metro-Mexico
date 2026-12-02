@@ -2,7 +2,7 @@ name: Deploy Vite to GitHub Pages
 
 on:
   push:
-    branches: [ "master", "develop"] # Cambia a "master" si tu rama principal se llama así
+    branches: [ "master", "develop", "date", "zoomParada"] # Cambia a "master" si tu rama principal se llama así
 
 
 permissions:

@@ -6,18 +6,42 @@ import { paradasMetro } from './components/EstructuraParadasMetro.jsx';
 import { conexionesMetro } from './components/ConexionesParadasMetro.jsx';
 import { MAP_X, MAP_Y, MAP_W, MAP_H } from './components/Mapa.jsx'
 import Mapa from './components/Mapa.jsx';
+import { useEffect, useState } from 'react';
+import Parada from './components/Parada.jsx';
+import Reloj from './components/Reloj.jsx';
 
 const Main = () => {
     const nodes = paradasMetro();
     const edges = conexionesMetro();
+    const [id, setId] = useState(null);
+    const [origen, setOrigen] = useState("");
+    const [destino, setDestino] = useState("");
+    const [abrir, setAbrir] = useState(0);
+    const handleClick = (id) => {
+        if (!origen)
+            setOrigen(id);
+        else
+            setDestino(id);
+        setAbrir(a => a + 1);
+    }
+
+    useEffect(() => { }, [id])
     return (
         <div style={{ height: '100vh', width: '100vw' }}>
-
-            <Panel style={{ top: '45vh', left: '10px' }}><Navbar /></Panel>
+            <Reloj />
+            <Panel style={{ top: '45vh', left: '10px' }}>
+                <Navbar
+                    origen={origen}
+                    destino={destino}
+                    abrir={abrir}
+                    alLimpiar={() => { setOrigen(""); setDestino(""); }}   // NUEVO
+                />
+            </Panel>
             <div style={{ height: '100vh', width: '100vw' }}>
                 <ReactFlow
                     nodes={nodes}
                     edges={edges}
+                    onNodeMouseEnter={(_, node) => setId(node.id)}
                     defaultViewport={{ x: 0, y: 0, zoom: 0.46 }}
                     minZoom={0.425}
                     translateExtent={[
@@ -27,13 +51,18 @@ const Main = () => {
 
                 >
                     <ViewportPortal>
+                        {id ? <Parada
+                            id={id}
+                            mouseFuera={() => setId(null)}
+                            mouseClick={handleClick} />
+                            : null}
                         <Mapa />
                     </ViewportPortal>
                     <Controls orientation='horizontal' />
                     <Background />
                 </ReactFlow>
             </div>
-        </div>
+        </div >
     );
 };
 
