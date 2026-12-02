@@ -1,13 +1,22 @@
-import { useState } from "react";
-import { paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
+import { useState, useEffect, useRef } from "react";
+import { buscadorParada, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
 import { calcularRuta } from "../server.js"
 const paradas = paradasMetroSinRepetir();
 
-const Navbar = ({ alCalcularRuta }) => {
+const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
+  const botonRef = useRef(null);
+  const preSeleccion = (unaId) => {
+    if (unaId == "")
+      return "";
+    let result = buscadorParada(unaId)
+    if (result)
+      result = result.nombre
+    return result;
+  }
 
   // lo que el usuario elige en pantalla 
-  const [salida, setSalida] = useState("");
-  const [llegada, setLlegada] = useState("");
+  const [salida, setSalida] = useState(preSeleccion(origen));
+  const [llegada, setLlegada] = useState(preSeleccion(destino));
 
   // las 4 casillas de condiciones, que empiezan desmarcadas(en false)
   const [movilidad, setMovilidad] = useState(false);
@@ -52,6 +61,14 @@ const Navbar = ({ alCalcularRuta }) => {
     }
   };
 
+  useEffect(() => {
+    if (origen === "") return;
+    setSalida(preSeleccion(origen));
+    if (destino !== "") setLlegada(preSeleccion(destino));   // NUEVO
+    const panel = document.getElementById("drawerScrolling");
+    if (!panel?.open) botonRef.current?.click();
+  }, [origen, destino, abrir]);
+
 
 
   // borramos todo y ponemos en false todos los filtros para así poder empezar una busqueda desde 0
@@ -67,6 +84,7 @@ const Navbar = ({ alCalcularRuta }) => {
     setResultado(null);
     setAviso("");
     if (alCalcularRuta) alCalcularRuta([]);
+    if (alLimpiar) alLimpiar();
   };
 
 
@@ -76,6 +94,7 @@ const Navbar = ({ alCalcularRuta }) => {
     <div>
       {/* boton que abre el panel lateral */}
       <button
+        ref={botonRef}
         className="btn-solid theme-primary"
         type="button"
         data-bs-toggle="drawer"
@@ -117,7 +136,7 @@ const Navbar = ({ alCalcularRuta }) => {
               value={salida}
               onChange={(e) => setSalida(e.target.value)}
             >
-              <option value="">Elige estación de salida...</option>
+              <option value="">{salida != "" ? salida : "Elige estación de salida..."}</option>
               {paradas.map((p) => (
                 <option key={p.nombre} value={p.nombre}>{p.nombre}</option>
               ))}

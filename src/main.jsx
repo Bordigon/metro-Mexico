@@ -6,37 +6,42 @@ import { paradasMetro } from './components/EstructuraParadasMetro.jsx';
 import { conexionesMetro } from './components/ConexionesParadasMetro.jsx';
 import { MAP_X, MAP_Y, MAP_W, MAP_H } from './components/Mapa.jsx'
 import Mapa from './components/Mapa.jsx';
-import { DateTime } from 'luxon';
 import { useEffect, useState } from 'react';
+import Parada from './components/Parada.jsx';
+import Reloj from './components/Reloj.jsx';
 
 const Main = () => {
     const nodes = paradasMetro();
     const edges = conexionesMetro();
-    const [hora, setHora] = useState(DateTime.now().setZone("America/Mexico_City").toFormat("HH:mm:ss"));
+    const [id, setId] = useState(null);
+    const [origen, setOrigen] = useState("");
+    const [destino, setDestino] = useState("");
+    const [abrir, setAbrir] = useState(0);
+    const handleClick = (id) => {
+        if (!origen)
+            setOrigen(id);
+        else
+            setDestino(id);
+        setAbrir(a => a + 1);
+    }
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setHora(
-                DateTime.now().setZone("America/Mexico_City").toFormat("HH:mm:ss")
-            )
-        }, 500);
-
-        return () => clearInterval(interval)
-    }, []);
-
+    useEffect(() => { }, [id])
     return (
         <div style={{ height: '100vh', width: '100vw' }}>
-            <Panel
-                position="top-right"
-                className="btn-subtle theme-accent">
-                {hora}
+            <Reloj />
+            <Panel style={{ top: '45vh', left: '10px' }}>
+                <Navbar
+                    origen={origen}
+                    destino={destino}
+                    abrir={abrir}
+                    alLimpiar={() => { setOrigen(""); setDestino(""); }}   // NUEVO
+                />
             </Panel>
-            <Panel style={{ top: '45vh', left: '10px' }}><Navbar /></Panel>
             <div style={{ height: '100vh', width: '100vw' }}>
                 <ReactFlow
                     nodes={nodes}
                     edges={edges}
-                    onNodeMouseMove={(e) => (console.log(e.target.position))}
+                    onNodeMouseEnter={(_, node) => setId(node.id)}
                     defaultViewport={{ x: 0, y: 0, zoom: 0.46 }}
                     minZoom={0.425}
                     translateExtent={[
@@ -46,13 +51,18 @@ const Main = () => {
 
                 >
                     <ViewportPortal>
+                        {id ? <Parada
+                            id={id}
+                            mouseFuera={() => setId(null)}
+                            mouseClick={handleClick} />
+                            : null}
                         <Mapa />
                     </ViewportPortal>
                     <Controls orientation='horizontal' />
                     <Background />
                 </ReactFlow>
             </div>
-        </div>
+        </div >
     );
 };
 

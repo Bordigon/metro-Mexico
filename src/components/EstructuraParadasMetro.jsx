@@ -61,3 +61,12 @@ export const paradasMetroSinRepetir = () => {
     }
     return result;
 }
+
+export const buscadorParada = (id) => {
+    let result = null
+    for (let i = 0; i < paradasMetro().length; i++) {
+        if (paradasMetro()[i].id == id)
+            result = paradasMetro()[i];
+    }
+    return result;
+}
