@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { buscadorParada, paradasMetro, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
+import { buscadorParada, colorStepper, paradasMetro, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
 import { calcularRuta } from "../server.js"
 import { colorL } from "./EstructuraParadasMetro.jsx";
 import { hora } from "./Reloj.jsx";
@@ -204,7 +204,9 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
                   const nodo = paradasMetro().findLast((p) => p.nombre === parada);
                   const color = nodo ? colorL(nodo.id[0]) : undefined;
 
-                  return <li class="stepper-item active btn-subtle" key={i} style={{ backgroundColor: color, width: 'fit-content' }}>{nombreBonito}</li>;
+                  return (<li style={{ border: 'none' }} class={`stepper-item active px-3 py-2 m-3 bg-light border ${colorStepper(nodo.id[0])}`} key={i} >
+                    <button class="btn " style={{ backgroundColor: color, width: 'fit-content' }}>{nombreBonito}</button>
+                  </li>);
                 })}
               </ol>
             </div>

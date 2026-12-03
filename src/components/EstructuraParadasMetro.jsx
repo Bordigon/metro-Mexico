@@ -15,6 +15,12 @@ export const colorL = (k) => {
     else return 'lightcoral'
 }
 
+export const colorStepper = (k) => {
+    if (k == 0) return ("theme-warning")
+    else if (k == 1) return "theme-success"
+    else return "theme-danger"
+}
+
 export const paradasMetro = () => {
     let paradas = [Linea1, Linea2, Linea3];
 
