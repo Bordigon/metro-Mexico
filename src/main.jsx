@@ -29,7 +29,7 @@ const Main = () => {
     return (
         <div style={{ height: '100vh', width: '100vw' }}>
             <Reloj />
-            <Panel style={{ top: '45vh', left: '10px' }}>
+            <Panel style={{ top: '82vh', left: '0px' }}>
                 <Navbar
                     origen={origen}
                     destino={destino}
