@@ -33,7 +33,7 @@ export default function ({ id, mouseFuera, mouseClick }) {
                 '--bs-hover-lift-transition-duration': '.5s'
             }}>
             <div className="card-body">
-                <img className="card-img" alt="..." src={"./" + id + ".png"} />
+                <img className="card-img" alt="..." src={"./imgParadas/" + id + ".png"} />
                 <h5 className="mt-2 mb-0">{miParada["nombre"]}, {id}</h5>
                 <p className="card-text fg-2"></p>
                 <small className="fg-3">horarios programados</small>
