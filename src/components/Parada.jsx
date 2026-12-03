@@ -1,6 +1,4 @@
 import { paradasMetro } from "./EstructuraParadasMetro";
-import { img } from "./prueba";
-//import img from "../assets/01.png"
 
 export default function ({ id, mouseFuera, mouseClick }) {
     let miParada;

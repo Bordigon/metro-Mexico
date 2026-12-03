@@ -14,7 +14,7 @@ export default function () {
     useEffect(() => {
         const interval = setInterval(() => {
             setHora2(
-                hora()
+                hora(0)
             )
         }, 500);
 

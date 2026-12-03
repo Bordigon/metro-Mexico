@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { buscadorParada, paradasMetro, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
 import { calcularRuta } from "../server.js"
-import { colorL } from "./ConexionesParadasMetro.jsx";
+import { colorL } from "./EstructuraParadasMetro.jsx";
 import { hora } from "./Reloj.jsx";
 const paradas = paradasMetroSinRepetir();
 
@@ -196,7 +196,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
               <p className="mb-2"><strong>Transbordos:</strong> {resultado.transbordos ? resultado.transbordos.length : 0}</p>
 
               <strong>Paradas que hay que coger:</strong>
-              <ol className="ps-3 mt-1" style={{ color: 'blue', maxHeight: "170px", overflowY: "auto" }}>
+              <ol className="ps-3 mt-1 stepper" style={{ color: 'blue', maxHeight: "170px", overflowY: "auto" }}>
                 {resultado.ruta.map((parada, i) => {
 
                   // quitamos los guiones del nombre y lo ponemos en mayusculas
@@ -204,7 +204,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
                   const nodo = paradasMetro().findLast((p) => p.nombre === parada);
                   const color = nodo ? colorL(nodo.id[0]) : undefined;
 
-                  return <li key={i} style={{ color }}>{nombreBonito}</li>;
+                  return <li class="stepper-item active btn-subtle" key={i} style={{ backgroundColor: color, width: 'fit-content' }}>{nombreBonito}</li>;
                 })}
               </ol>
             </div>
