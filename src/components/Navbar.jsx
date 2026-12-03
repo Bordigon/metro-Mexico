@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { buscadorParada, paradasMetro, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
 import { calcularRuta } from "../server.js"
-import { DateTime } from "luxon";
 import { colorL } from "./ConexionesParadasMetro.jsx";
+import { hora } from "./Reloj.jsx";
 const paradas = paradasMetroSinRepetir();
 
 const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
@@ -43,11 +43,8 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
 
     setAviso("");
 
-    // mandamos los datos al servidor de python para que calcule la ruta (lo que es el backend)
-    const hora = DateTime.now().setZone("America/Mexico_City").toFormat("HH:mm");
-
     try {
-      const datos = await calcularRuta(salida, llegada, criterio, hora)
+      const datos = await calcularRuta(salida, llegada, criterio, hora())
       setResultado(datos); // guardamos la respuesta 
       console.log(datos)
 
