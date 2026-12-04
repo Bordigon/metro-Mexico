@@ -5,7 +5,7 @@ import { colorL } from "./EstructuraParadasMetro.jsx";
 import { hora } from "./Reloj.jsx";
 const paradas = paradasMetroSinRepetir();
 
-const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
+const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }) => {
   const botonRef = useRef(null);
   const preSeleccion = (unaId) => {
     if (unaId == "")
@@ -46,7 +46,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
     try {
       const datos = await calcularRuta(salida, llegada, criterio, hora())
       setResultado(datos); // guardamos la respuesta 
-      console.log(datos)
+      llegoRuta(datos.ruta)
 
       // iluminamos las estaciones de esa ruta
       if (alCalcularRuta) alCalcularRuta(datos.ruta);
@@ -204,8 +204,8 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar }) => {
                   const nodo = paradasMetro().findLast((p) => p.nombre === parada);
                   const color = nodo ? colorL(nodo.id[0]) : undefined;
 
-                  return (<li style={{ border: 'none' }} class={`stepper-item active px-3 py-2 m-3 bg-light border ${colorStepper(nodo.id[0])}`} key={i} >
-                    <button class="btn " style={{ backgroundColor: color, width: 'fit-content' }}>{nombreBonito}</button>
+                  return (<li style={{ border: 'none' }} className={`stepper-item active px-3 py-2 m-3 bg-light border ${colorStepper(nodo.id[0])}`} key={i} >
+                    <button className="btn " style={{ backgroundColor: color, width: 'fit-content' }}>{nombreBonito}</button>
                   </li>);
                 })}
               </ol>
