@@ -21,7 +21,7 @@ def hTiempo(actual, destino):
     
 def retardo(estaConex,horaActual):
     
-    l=[['talleres','san-bernabe','unnombread-modelo','aztlan','penitenciaria','alfonso-reyes','mitras','simon-bolivar','hospital','edison','central','cuauhtemoc','del-golfo','felix-u.gomez','arena-monterrey','y-griega','eloy-cavazos','lerdo-de-tejeda','exposicion'],
+    l=[['talleres','san-bernabe','unidad-modelo','aztlan','penitenciaria','alfonso-reyes','mitras','simon-bolivar','hospital','edison','central','cuauhtemoc','del-golfo','felix-u.gomez','arena-monterrey','y-griega','eloy-cavazos','lerdo-de-tejeda','exposicion'],
     ['sendero','santiago-tapia','san-nicolas','anahuac','universidad','niños-heroes','regina','general-anaya','cuauhtemoc','alameda','fundadores','padre-mier','general-ignacio-zaragoza'],
     ['hospital-metropolitano','los-angeles','ruiz-cortines','moderna','metalurgicos','felix-u.gomez','colonia-obrera','santa-lucia','general-ignacio-zaragoza']]
 

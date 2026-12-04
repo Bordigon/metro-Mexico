@@ -45,7 +45,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }
 
     try {
       const datos = await calcularRuta(salida, llegada, criterio, hora())
-      setResultado(datos); // guardamos la respuesta 
+      setResultado(datos);
       llegoRuta(datos.ruta)
 
       // iluminamos las estaciones de esa ruta

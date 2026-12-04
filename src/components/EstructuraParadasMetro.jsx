@@ -100,6 +100,5 @@ export const paradasRuta = (datos) => {
         };
         result.push(paradaAux);
     }
-    console.log(result)
     return result;
 }

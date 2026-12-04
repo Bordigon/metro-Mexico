@@ -12,14 +12,14 @@ conexiones = {
     },
     'san-bernabe': {
         'talleres': (1482, 1),
-        'unnombread-modelo': (993, 1),
+        'unidad-modelo': (993, 1),
     },
-    'unnombread-modelo': {
+    'unidad-modelo': {
         'san-bernabe': (993, 1),
         'aztlan': (1346, 1),
     },
     'aztlan': {
-        'unnombread-modelo': (1346, 1),
+        'unidad-modelo': (1346, 1),
         'penitenciaria': (1100, 1),
     },
     'penitenciaria': {

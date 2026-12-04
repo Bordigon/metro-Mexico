@@ -1,21 +1,15 @@
-import { paradasMetro } from "./EstructuraParadasMetro";
-
+import { buscadorParada, paradasMetro } from "./EstructuraParadasMetro";
 export default function ({ id, mouseFuera, mouseClick }) {
-    let miParada;
-    for (let i = 0; i < paradasMetro().length; i++) {
-        if (paradasMetro()[i].id === id) {
-            miParada = paradasMetro()[i];
-            break;
-        }
-    }
+    let miParada = buscadorParada(id);
     if (!miParada) return null;
+
     const x = (miParada["position"]["x"]) - 90;
     const y = (miParada["position"]["y"]) - 90;
     return (
         <div
             onMouseOut={(e) => {
                 if (!e.currentTarget.contains(e.relatedTarget)) {
-                    mouseFuera()
+                    mouseFuera();
                 }
             }}
             onClick={() => mouseClick(id)}
