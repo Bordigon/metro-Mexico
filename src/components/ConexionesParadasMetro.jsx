@@ -22,11 +22,16 @@ export const conexionesMetro = (nodos) => {
     return result;
 }
 
-const casos = (conexionesBaseK, paradasRutaI, paradasRutaI1) => {
+const casos = (conexionesBaseK, paradasRutaI, paradasRutaI1, paradasRutaI2) => {
     if (conexionesBaseK.source == paradasRutaI.id && conexionesBaseK.target == paradasRutaI1.id
         || conexionesBaseK.source == paradasRutaI1.id && conexionesBaseK.target == paradasRutaI.id
     )
         return true;
+    else if (paradasRutaI2) {
+        if (conexionesBaseK.source == paradasRutaI.id && conexionesBaseK.target == paradasRutaI2.id
+            || conexionesBaseK.source == paradasRutaI2.id && conexionesBaseK.target == paradasRutaI.id
+        ) return true;
+    }
     else return false
 }
 
@@ -44,7 +49,7 @@ export const conexionesRuta = (datos) => {
     console.log(paradasRuta);
     for (let i = 0; i < paradasRuta.length - 1; i++) {
         for (let k = 0; k < conexionesBase.length; k++) {
-            if (casos(conexionesBase[k], paradasRuta[i], paradasRuta[i + 1])) {
+            if (casos(conexionesBase[k], paradasRuta[i], paradasRuta[i + 1], paradasRuta[i + 2])) {
                 aux = {
                     ...conexionesBase[k],
                     style: { stroke: colorL(3), strokeWidth: '5px' }
