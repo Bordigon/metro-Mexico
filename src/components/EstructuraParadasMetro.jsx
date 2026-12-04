@@ -76,3 +76,30 @@ export const buscadorParada = (id) => {
     }
     return result;
 }
+
+export const buscadorParadaN = (n) => {
+    let result = [];
+    for (let i = 0; i < paradasMetro().length; i++) {
+        if (paradasMetro()[i].nombre == n)
+            result.push(paradasMetro()[i]);
+    }
+    return result;
+}
+
+export const paradasRuta = (datos) => {
+    let result = [];
+    let aux;
+    let paradaAux = {};
+    for (let i = 0; i < datos.length; i++) {
+        paradaAux = buscadorParadaN(datos[i])[0];
+        aux = paradaAux.id
+        paradaAux = {
+            ...paradaAux,
+            id: `${3}` + `${aux}`,
+            style: { backgroundColor: 'mediumorchid', fontSize: '0.8em' }
+        };
+        result.push(paradaAux);
+    }
+    console.log(result)
+    return result;
+}
