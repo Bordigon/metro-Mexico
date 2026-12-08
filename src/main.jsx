@@ -2,8 +2,8 @@ import ReactDOM from 'react-dom/client'
 import { ReactFlow, Background, Controls, Panel, ViewportPortal } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import Navbar from './components/Navbar.jsx';
-import { paradasMetro, paradasRuta } from './components/EstructuraParadasMetro.jsx';
-import { conexionesMetro, conexionesRuta } from './components/ConexionesParadasMetro.jsx';
+import { paradasMetro, paradasRuta } from './logica/EstructuraParadasMetro.js';
+import { conexionesMetro, conexionesRuta } from './logica/ConexionesParadasMetro.js';
 import { MAP_X, MAP_Y, MAP_W, MAP_H } from './components/Mapa.jsx'
 import Mapa from './components/Mapa.jsx';
 import { useEffect, useState } from 'react';

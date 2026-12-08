@@ -1,4 +1,4 @@
-import { buscadorParada, paradasMetro } from "./EstructuraParadasMetro";
+import { buscadorParada, paradasMetro } from "../logica/EstructuraParadasMetro";
 export default function ({ id, mouseFuera, mouseClick }) {
     let miParada = buscadorParada(id);
     if (!miParada) return null;

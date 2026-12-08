@@ -1,8 +1,8 @@
-import conexionesPy from "./METRO/datos/conexiones.py?raw";
-import estacionesPy from "./METRO/datos/estaciones.py?raw";
-import transbordosPy from "./METRO/criterios/transbordos.py?raw";
-import distanciaPy from "./METRO/criterios/distancia.py?raw";
-import tiempoPy from "./METRO/criterios/tiempo.py?raw";
+import conexionesPy from "../backend/datos/conexiones.py?raw";
+import estacionesPy from "../backend/datos/estaciones.py?raw";
+import transbordosPy from "../backend/criterios/transbordos.py?raw";
+import distanciaPy from "../backend/criterios/distancia.py?raw";
+import tiempoPy from "../backend/criterios/tiempo.py?raw";
 
 let pyodidePromise
 
