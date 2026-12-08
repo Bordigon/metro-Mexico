@@ -21,6 +21,28 @@ export const colorStepper = (k) => {
     else return "theme-danger"
 }
 
+// linea (0, 1 o 2) que se usa en la parada i de la ruta: la del tramo que sale de ella
+// (en la ultima parada, la del tramo por el que se llega)
+export const lineaDelTramo = (ruta, i) => {
+    const a = i < ruta.length - 1 ? i : i - 1;
+    const lineasSiguiente = lineaDeParada(ruta[a + 1]);
+    return lineaDeParada(ruta[a]).find((l) => lineasSiguiente.includes(l));
+}
+
+export const lineaDeParada = (nombre) => {
+    let paradas = [Linea1, Linea2, Linea3];
+    let result = [];
+    let aux;
+    for (let k = 0; k < paradas.length; k++) {
+        aux = paradas[k];
+        for (let i = 0; i < aux.length; i++) {
+            if (aux[i].nombre == nombre)
+                result.push(k)
+        }
+    }
+    return result;
+}
+
 export const paradasMetro = () => {
     let paradas = [Linea1, Linea2, Linea3];
 
@@ -86,18 +108,20 @@ export const buscadorParadaN = (n) => {
     return result;
 }
 
-export const paradasRuta = (datos) => {
+export const paradasRuta = (datos, opcion) => {
     let result = [];
     let aux;
     let paradaAux = {};
     for (let i = 0; i < datos.length; i++) {
         paradaAux = buscadorParadaN(datos[i])[0];
         aux = paradaAux.id
-        paradaAux = {
-            ...paradaAux,
-            id: `${3}` + `${aux}`,
-            style: { backgroundColor: 'mediumorchid', fontSize: '0.8em' }
-        };
+        if (opcion) {
+            paradaAux = {
+                ...paradaAux,
+                id: `${3}` + `${aux}`,
+                style: { backgroundColor: 'mediumorchid', fontSize: '0.8em' }
+            };
+        }
         result.push(paradaAux);
     }
     return result;

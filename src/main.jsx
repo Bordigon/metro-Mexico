@@ -26,7 +26,7 @@ const Main = () => {
     }
 
     const handleRuta = (datos) => {
-        setNodes([...paradasMetro(), ...paradasRuta(datos)]);
+        setNodes([...paradasMetro(), ...paradasRuta(datos, true)]);
         setEdges([...conexionesMetro(paradasMetro()), ...conexionesRuta(datos)]);
     }
 

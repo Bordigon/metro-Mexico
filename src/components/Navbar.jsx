@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { buscadorParada, colorStepper, paradasMetro, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
+import { buscadorParada, colorStepper, lineaDelTramo, paradasMetro, paradasMetroSinRepetir } from "./EstructuraParadasMetro.jsx";
 import { calcularRuta } from "../server.js"
 import { colorL } from "./EstructuraParadasMetro.jsx";
 import { hora } from "./Reloj.jsx";
@@ -201,11 +201,9 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }
 
                   // quitamos los guiones del nombre y lo ponemos en mayusculas
                   let nombreBonito = parada.replace(/-/g, " ").toUpperCase();
-                  const nodo = paradasMetro().findLast((p) => p.nombre === parada);
-                  const color = nodo ? colorL(nodo.id[0]) : undefined;
-
-                  return (<li style={{ border: 'none' }} className={`stepper-item active px-3 py-2 m-3 bg-light border ${colorStepper(nodo.id[0])}`} key={i} >
-                    <button className="btn " style={{ backgroundColor: color, width: 'fit-content' }}>{nombreBonito}</button>
+                  const linea = lineaDelTramo(resultado.ruta, i)
+                  return (<li style={{ border: 'none' }} className={`stepper-item active px-3 py-2 m-3 bg-light border ${colorStepper(linea)}`} key={i} >
+                    <button className="btn " style={{ backgroundColor: colorL(linea), width: 'fit-content' }}>{nombreBonito}</button>
                   </li>);
                 })}
               </ol>

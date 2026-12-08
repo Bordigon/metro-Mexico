@@ -53,7 +53,8 @@ def aestrella(origen, destino, criterio, horaReloj):
         visitados={(origen,None):(0,0)}
     else:
         visitados={(origen,None):0}
-        
+
+    anterior={(origen,None):None} # de que estacion venimos en cada estado visitad
     enEspera=[] # lista abierta de a*, guarda las conexiones candidatas que no se han elegido
     caminos=[] # lista que guarda las conexiones que el algoritmo ha seleccionado, no la ruta final
 
@@ -69,6 +70,9 @@ def aestrella(origen, destino, criterio, horaReloj):
         fmin=-1
 
         for vecino,(recorrido,linea) in conexiones[estacionActual].items():
+            if vecino==anterior[(estacionActual,lineaActual)]: # no se permite dar la vuelta
+                continue
+
             if (vecino,linea) not in visitados: # comprueba que no hemos visitado antes la estacion por esa linea
 
                 gAux=g(vecino,recorrido,linea,estacionActual,gAcumulada,criterio,lineaActual,horaActual)
@@ -96,6 +100,7 @@ def aestrella(origen, destino, criterio, horaReloj):
         caminos.append(enEspera[posMin][0])
         estacionActual,lineaActual=enEspera[posMin][0][1]
         visitados.update({(estacionActual,lineaActual):enEspera[posMin][2]})
+        anterior[(estacionActual,lineaActual)]=enEspera[posMin][0][0][0]
 
         if estacionActual==destino:
             if criterio=='transbordos': #usa ternas, por lo que hay que cambiar la estructura de gTot
