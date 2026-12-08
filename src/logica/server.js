@@ -47,7 +47,7 @@ export const calcularRuta = async (origen, destino, criterio, hora) => {
 
     // con "tiempo" y "transbordos", valor es la hora de llegada "HH:MM"
     const tiempo = criterio === "distancia" ? null : (aMin(valor) - aMin(hora) + 1440) % 1440;
-    const distancia = criterio === "distancia" ? valor / 1000 : null;
+    const distancia = criterio === "distancia" ? (Number(String(valor).slice(0, -1)) / 100).toLocaleString('es-ES', { maximumFractionDigits: 1 }) : null;
 
     return { ruta, tiempo_estimado: tiempo, transbordos: [], distancia_estimada: distancia };
 }

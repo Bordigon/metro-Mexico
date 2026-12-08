@@ -192,7 +192,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }
 
               {resultado.tiempo_estimado ?
                 <p className="mb-1"><strong>Tiempo estimado:</strong> {resultado.tiempo_estimado} min</p> :
-                <p className="mb-1"><strong>Distancia:</strong> {resultado.distancia_estimada} km</p>}
+                <p className="mb-1"><strong>Distancia estimada:</strong> {resultado.distancia_estimada} km</p>}
               <p className="mb-1"><strong>Número de paradas:</strong> {resultado.ruta.length}</p>
               <strong>Paradas que hay que coger:</strong>
               <ol className="ps-3 mt-1 stepper" style={{ color: 'blue', maxHeight: "170px", overflowY: "auto" }}>
