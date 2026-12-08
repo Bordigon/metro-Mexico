@@ -1,6 +1,19 @@
-import { buscadorParada, paradasMetro } from "../logica/EstructuraParadasMetro";
+import { useEffect, useState } from "react";
+import { buscadorParada } from "../logica/EstructuraParadasMetro";
+import { proximosTrenes } from "../logica/server.js";
+import { hora } from "./Reloj.jsx";
 export default function ({ id, mouseFuera, mouseClick }) {
     let miParada = buscadorParada(id);
+    const [trenes, setTrenes] = useState(null);
+    useEffect(() => {
+        if (!miParada) return;
+        let cancelado = false;
+        setTrenes(null);
+        proximosTrenes(miParada.nombre, hora())
+            .then((t) => { if (!cancelado) setTrenes(t); })
+            .catch(() => setTrenes([]));
+        return () => { cancelado = true; };
+    }, [miParada?.nombre]);
     if (!miParada) return null;
 
     const x = (miParada["position"]["x"]) - 90;
@@ -29,6 +42,13 @@ export default function ({ id, mouseFuera, mouseClick }) {
                 <h5 className="mt-2 mb-0">{miParada["nombre"]}, {id}</h5>
                 <p className="card-text fg-2"></p>
                 <small className="fg-3">horarios programados</small>
+                {trenes === null
+                    ? <p className="mb-0"><small>Cargando...</small></p>
+                    : trenes.map((t) => (
+                        <p key={`${t.linea}-${t.sentido}`} className="mb-0">
+                            <small><strong>L{t.linea} → {t.sentido.replace(/-/g, " ")}:</strong> {t.horas.join(" · ")}</small>
+                        </p>
+                    ))}
             </div>
         </div>
     );

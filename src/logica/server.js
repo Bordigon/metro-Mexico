@@ -3,6 +3,7 @@ import estacionesPy from "../backend/datos/estaciones.py?raw";
 import transbordosPy from "../backend/criterios/transbordos.py?raw";
 import distanciaPy from "../backend/criterios/distancia.py?raw";
 import tiempoPy from "../backend/criterios/tiempo.py?raw";
+import horariosPy from "../backend/criterios/horarios.py?raw";
 
 let pyodidePromise
 
@@ -25,6 +26,7 @@ export const initPython = () => {
             pyodide.FS.writeFile("/modulos/criterios/transbordos.py", transbordosPy);
             pyodide.FS.writeFile("/modulos/criterios/distancia.py", distanciaPy);
             pyodide.FS.writeFile("/modulos/criterios/tiempo.py", tiempoPy);
+            pyodide.FS.writeFile("/modulos/criterios/horarios.py", horariosPy);
             pyodide.runPython('import sys; sys.path.append("/modulos")');
             pyodide.runPython(codigo);
             return pyodide;
@@ -47,4 +49,9 @@ export const calcularRuta = async (origen, destino, criterio, hora) => {
     const tiempo = criterio === "distancia" ? null : (aMin(valor) - aMin(hora) + 1440) % 1440;
 
     return { ruta, tiempo_estimado: tiempo, transbordos: [] };
+}
+export const proximosTrenes = async (estacion, hora) => {
+    const pyodide = await initPython();
+    const fn = pyodide.pyimport("criterios.horarios").proximosTrenes;
+    return fn(estacion, hora).toJs({ dict_converter: Object.fromEntries });
 }
