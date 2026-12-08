@@ -4,7 +4,7 @@ import { calcularRuta } from "../logica/server.js"
 import { hora } from "./Reloj.jsx";
 const paradas = paradasMetroSinRepetir();
 
-const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }) => {
+const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta, alVerParada }) => {
   const botonRef = useRef(null);
   const preSeleccion = (unaId) => {
     if (unaId == "")
@@ -64,6 +64,10 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }
     if (!panel?.open) botonRef.current?.click();
   }, [origen, destino, abrir]);
 
+  const verParada = (nombre) => {
+    document.querySelector("#drawerScrolling .btn-close")?.click();
+    if (alVerParada) alVerParada(nombre);
+  };
 
   const limpiar = () => {
     setSalida("");
@@ -202,7 +206,7 @@ const Navbar = ({ alCalcularRuta, origen, destino, abrir, alLimpiar, llegoRuta }
                   let nombreBonito = parada.replace(/-/g, " ").toUpperCase();
                   const linea = lineaDelTramo(resultado.ruta, i)
                   return (<li style={{ border: 'none' }} className={`stepper-item active px-3 py-2 m-3 bg-light border ${colorStepper(linea)}`} key={i} >
-                    <button className="btn " style={{ backgroundColor: colorL(linea), width: 'fit-content' }}>{nombreBonito}</button>
+                    <button className="btn " style={{ backgroundColor: colorL(linea), width: 'fit-content' }} onClick={() => verParada(parada)}>{nombreBonito}</button>
                   </li>);
                 })}
               </ol>
