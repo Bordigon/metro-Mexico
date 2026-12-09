@@ -40,8 +40,6 @@ Todo se ejecuta en el navegador: el algoritmo está escrito en **Python** y corr
 ├── index.html                  # Carga Pyodide, Bootstrap y main.jsx
 ├── vite.config.js              # base: '/metro-Mexico/', puerto 3004
 ├── public/
-│   ├── aestrella.py            # Algoritmo A* (se carga en Pyodide)
-│   ├── datos.json              # Datos de ejemplo
 │   └── imgParadas/             # Una foto por parada (<id>.jpg)
 └── src/
     ├── main.jsx                # Componente principal: mapa, estado y paneles
@@ -56,6 +54,7 @@ Todo se ejecuta en el navegador: el algoritmo está escrito en **Python** y corr
     │   ├── ConexionesParadasMetro.js   # Construye las aristas del mapa
     │   └── server.js                   # Puente JavaScript <-> Python (Pyodide)
     ├── backend/                # Código Python
+    |   ├── aestrella.py        # Algoritmo A* (se carga en Pyodide)
     │   ├── datos/
     │   │   ├── estaciones.py   # Coordenadas y costes de transbordo
     │   │   └── conexiones.py   # Grafo: vecinos, distancia (m) y línea

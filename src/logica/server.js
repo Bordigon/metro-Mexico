@@ -4,6 +4,7 @@ import transbordosPy from "../backend/criterios/transbordos.py?raw";
 import distanciaPy from "../backend/criterios/distancia.py?raw";
 import tiempoPy from "../backend/criterios/tiempo.py?raw";
 import horariosPy from "../backend/criterios/horarios.py?raw";
+import aestrellaPy from "../backend/aestrella.py?raw";
 
 let pyodidePromise
 
@@ -13,12 +14,8 @@ export const initPython = () => {
             const pyodide = await window.loadPyodide();
 
             const base = import.meta.env.BASE_URL;
-            const [codigo, datos] = await Promise.all([
-                fetch(`${base}aestrella.py`).then((r) => r.text()),
-                fetch(`${base}datos.json`).then((r) => r.text())
-            ]);
+            const codigo = aestrellaPy;
 
-            pyodide.FS.writeFile("datos.json", datos);
             pyodide.FS.mkdirTree("/modulos/datos");
             pyodide.FS.mkdirTree("/modulos/criterios");
             pyodide.FS.writeFile("/modulos/datos/conexiones.py", conexionesPy);
